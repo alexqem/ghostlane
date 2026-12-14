@@ -1,14 +1,28 @@
 # ai-generated: runner-label probe for the fork (spike tooling; remove any time).
+# Tests which hosted macOS pools actually acquire a runner (actions/runner#4833:
+# macOS jobs cancelled at ~15 min with zero steps; pools behave differently per reports).
 name: probe-runners
 on:
   push:
     branches: [probe/runners]
 jobs:
-  hosted-macos:
+  pool-macos-latest:
     runs-on: macos-latest
     steps:
-      - run: echo 'probe hosted-macos got a runner' && uname -a
-  xcode-27:
-    runs-on: xcode-27
+      - run: echo 'probe macos-latest got a runner' && uname -a && sw_vers
+  pool-macos-14:
+    runs-on: macos-14
     steps:
-      - run: echo 'probe xcode-27 got a runner' && uname -a
+      - run: echo 'probe macos-14 got a runner' && uname -a && sw_vers
+  pool-macos-15:
+    runs-on: macos-15
+    steps:
+      - run: echo 'probe macos-15 got a runner' && uname -a && sw_vers
+  pool-macos-26:
+    runs-on: macos-26
+    steps:
+      - run: echo 'probe macos-26 got a runner' && uname -a && sw_vers
+  pool-macos-15-intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: echo 'probe macos-15-intel got a runner' && uname -a && sw_vers
