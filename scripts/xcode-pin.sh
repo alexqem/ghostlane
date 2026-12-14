@@ -17,6 +17,9 @@
 # ghostlane-core-ios) carry hashFiles of this file, so a library built with
 # another Xcode is never restored under the new one.
 # 27.2 (27B52): released 2026-10-29 (Apple, xcodereleases.com); 27.3 is beta. The image default 27.1 is released too.
-XCODE_VERSION=27.2
-XCODE_RUNNER=xcode-27
+# ai-generated (spike, fork only): the xcode-27 runner pool never acquires a runner
+# on this fork (actions/runner#4833); the build runs on the macos-26 arm64 pool,
+# whose default Xcode is 26.6. Upstream keeps 27.2/xcode-27; this pin follows the pool.
+XCODE_VERSION=26.6
+XCODE_RUNNER=macos-26
 XCODE_MIN_IOS_SDK=27
