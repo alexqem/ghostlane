@@ -1,0 +1,13 @@
+# ai-generated: runner-label probe for the fork (spike tooling; remove any time).
+name: probe-runners
+on:
+  workflow_dispatch:
+jobs:
+  hosted-macos:
+    runs-on: macos-latest
+    steps:
+      - run: echo "probe hosted-macos got a runner"
+  xcode-27:
+    runs-on: xcode-27
+    steps:
+      - run: echo "probe xcode-27 got a runner"
