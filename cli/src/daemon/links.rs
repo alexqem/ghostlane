@@ -342,6 +342,7 @@ fn normalize_provider(value: &str) -> Option<String> {
         "mtslink" | "mts" | "mts-link" | "mts_link" => "mtslink",
         "dion" => "dion",
         "ktalk" => "ktalk",
+        "myteam" | "vkteams" | "vk_teams" | "vk-teams" => "myteam",
         _ => return None,
     };
     Some(name.to_string())
@@ -646,5 +647,27 @@ mod ktalk_tests {
         }
         assert_eq!(normalize_provider("ktalk").as_deref(), Some("ktalk"));
         assert!(normalize_provider("kontur").is_none());
+    }
+}
+
+#[cfg(test)]
+mod myteam_tests {
+    use super::*;
+
+    #[test]
+    fn a_myteam_line_keeps_its_room_join_link_or_bare_hash() {
+        let key = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        for room in [
+            "abc-def-ghi",
+            "https://calls.myteam.mail.ru/join/abc-def-ghi",
+        ] {
+            let raw = format!("olcrtc://myteam?vp8channel@{room}#{key}$DE · olcRTC · Teams");
+            let line = parse_olcrtc(&raw).expect("a VK Teams line");
+            assert_eq!(line.provider, "myteam");
+            assert_eq!(line.transport, "vp8channel");
+            assert_eq!(line.room, room);
+        }
+        assert_eq!(normalize_provider("vkteams").as_deref(), Some("myteam"));
+        assert!(normalize_provider("zoom").is_none());
     }
 }

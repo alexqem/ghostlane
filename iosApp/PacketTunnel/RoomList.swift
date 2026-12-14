@@ -115,6 +115,7 @@ enum RoomList {
         case "mtslink", "mts", "mts-link", "mts_link": return "mtslink"
         case "dion": return "dion"
         case "ktalk": return "ktalk"
+        case "myteam", "vkteams", "vk_teams", "vk-teams": return "myteam"
         default: return value
         }
     }

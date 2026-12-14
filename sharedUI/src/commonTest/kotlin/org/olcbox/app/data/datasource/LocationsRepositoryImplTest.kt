@@ -383,6 +383,29 @@ class LocationsRepositoryImplTest {
         }
     }
 
+    // The ninth carrier (VK Teams, Myteam). A list carries the room as the bare
+    // hash; a line typed by hand may carry the whole join link. Either is the
+    // room, unchanged; the lane is vp8channel.
+    @Test
+    fun importsMyteamOlcRtcUri() = runTest {
+        val key = "f".repeat(64)
+        for (room in listOf("abc-def-ghi", "https://calls.myteam.mail.ru/join/abc-def-ghi")) {
+            val source = FakeLocationsDataSource()
+            val input = "olcrtc://myteam?vp8channel@$room#$key${'$'}DE · olcRTC · Teams"
+
+            LocationsRepositoryImpl(source).importText(input)
+
+            val imported = source.stored
+            assertNotNull(imported, room)
+            val location = imported.locations.single().location
+            assertEquals(LocationConfig.PROVIDER_MYTEAM, location.bypassProvider, room)
+            assertEquals(LocationConfig.TRANSPORT_VP8CHANNEL, location.transport, room)
+            assertEquals(room, location.id)
+            assertEquals(key, location.key, room)
+            assertEquals("DE · olcRTC · Teams", location.name, room)
+        }
+    }
+
     // The engine carries a Jitsi room over DataChannel only, so the app runs
     // one over DataChannel whatever the link says - and used to say nothing
     // about it. A server set up for vp8channel then waited for a peer that

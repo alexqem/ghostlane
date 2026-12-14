@@ -58,6 +58,7 @@ pub fn normalize_provider(s: &str) -> Option<&'static str> {
         "mtslink" | "mts" | "mts-link" | "mts_link" => Some("mtslink"),
         "dion" => Some("dion"),
         "ktalk" => Some("ktalk"),
+        "myteam" | "vkteams" | "vk_teams" | "vk-teams" => Some("myteam"),
         _ => None,
     }
 }
@@ -208,6 +209,36 @@ mod ktalk_tests {
             assert_eq!(parsed.transport, "datachannel");
             assert_eq!(parsed.room, room);
             assert_eq!(parsed.label, "DE · olcRTC · Talk");
+        }
+    }
+}
+
+#[cfg(test)]
+mod myteam_tests {
+    use super::*;
+
+    const KEY: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+    #[test]
+    fn myteam_is_a_carrier_and_its_aliases_are_too() {
+        assert_eq!(normalize_provider("myteam"), Some("myteam"));
+        assert_eq!(normalize_provider(" VK_TEAMS "), Some("myteam"));
+        assert_eq!(normalize_provider("vk-teams"), Some("myteam"));
+        assert_eq!(normalize_provider("zoom"), None);
+    }
+
+    #[test]
+    fn a_myteam_room_is_kept_as_written_join_link_or_bare_hash() {
+        for room in [
+            "abc-def-ghi",
+            "https://calls.myteam.mail.ru/join/abc-def-ghi",
+        ] {
+            let line = format!("olcrtc://myteam?vp8channel@{room}#{KEY}$DE · olcRTC · Teams");
+            let parsed = parse_olcrtc(&line).expect("a VK Teams line");
+            assert_eq!(parsed.provider, "myteam");
+            assert_eq!(parsed.transport, "vp8channel");
+            assert_eq!(parsed.room, room);
+            assert_eq!(parsed.label, "DE · olcRTC · Teams");
         }
     }
 }

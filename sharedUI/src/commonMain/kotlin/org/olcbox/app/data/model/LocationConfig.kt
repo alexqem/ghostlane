@@ -174,6 +174,14 @@ data class LocationConfig(
          */
         const val PROVIDER_KTALK = "ktalk"
         /**
+         * The ninth carrier (VK Teams, Myteam, joined as a guest). Forwarded
+         * verbatim like the others; the room is the call's join link,
+         * `https://calls.myteam.mail.ru/join/<hash>`, which the engine takes
+         * whole. The lane is `vp8channel`: VK Teams rides the same okcalls
+         * backend as VK Calls, and the guest's camera is the lane.
+         */
+        const val PROVIDER_MYTEAM = "myteam"
+        /**
          * The carrier a room with no carrier name (a blank one) lands on. A
          * live one: Telemost and WB Stream are refused by the Rust core
          * (vpn/olc/RustCarriers), and so is a name the app does not know.
@@ -198,7 +206,8 @@ data class LocationConfig(
             PROVIDER_VKCALLS,
             PROVIDER_MTSLINK,
             PROVIDER_DION,
-            PROVIDER_KTALK
+            PROVIDER_KTALK,
+            PROVIDER_MYTEAM
         )
 
         val supportedTransports = listOf(
@@ -223,6 +232,8 @@ data class LocationConfig(
                 PROVIDER_DION -> listOf(TRANSPORT_VP8CHANNEL)
                 // Kontur Talk's Jitsi bridge carries data channels: datachannel alone.
                 PROVIDER_KTALK -> listOf(TRANSPORT_DATACHANNEL)
+                // VK Teams rides the same okcalls backend as VK Calls: vp8channel alone.
+                PROVIDER_MYTEAM -> listOf(TRANSPORT_VP8CHANNEL)
                 else -> supportedTransports
             }
         }
@@ -238,6 +249,7 @@ data class LocationConfig(
                 PROVIDER_MTSLINK, "mts", "mts-link", "mts_link" -> PROVIDER_MTSLINK
                 PROVIDER_DION -> PROVIDER_DION
                 PROVIDER_KTALK -> PROVIDER_KTALK
+                PROVIDER_MYTEAM, "vkteams", "vk_teams", "vk-teams" -> PROVIDER_MYTEAM
                 // A name the app does not know stays itself: never another
                 // carrier's room (RustCarriers.refusal says "update the app").
                 "" -> DEFAULT_BYPASS_PROVIDER
@@ -280,6 +292,7 @@ data class LocationConfig(
                 PROVIDER_MTSLINK -> "MTS Link"
                 PROVIDER_DION -> "DION"
                 PROVIDER_KTALK -> "Kontur Talk"
+                PROVIDER_MYTEAM -> "VK Teams"
                 else -> provider.trim()
             }
         }

@@ -187,6 +187,22 @@ class RustCarriersTest {
         )
     }
 
+    @Test
+    fun myteamIsCarriedAndRunsVp8Alone() {
+        assertNull(RustCarriers.refusal("myteam", "vp8channel"))
+        assertEquals(LocationConfig.PROVIDER_MYTEAM, LocationConfig.normalizeProvider(" VK_TEAMS "))
+        assertEquals(
+            listOf(LocationConfig.TRANSPORT_VP8CHANNEL),
+            LocationConfig.supportedTransportsForProvider("myteam")
+        )
+        assertEquals("VK Teams", LocationConfig.providerDisplayName("myteam"))
+        assertEquals(
+            LocationConfig.TRANSPORT_VP8CHANNEL,
+            LocationConfig.normalizeTransport(LocationConfig.TRANSPORT_DATACHANNEL, "myteam")
+        )
+        assertEquals(1, LocationConfig.supportedBypassProviders.count { it == LocationConfig.PROVIDER_MYTEAM })
+    }
+
     /**
      * A name this table does not know used to be read as SaluteJazz over
      * datachannel. It keeps its own name now, and is refused before any tunnel.

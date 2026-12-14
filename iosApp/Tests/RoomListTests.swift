@@ -86,6 +86,13 @@ enum RoomListTests {
               "a Kontur Talk line carries the room's link as its room")
         check(RoomList.parse("olcrtc://ktalk?datachannel@acme.ktalk.ru/abcdefghijkl#\(key)", keyHex: key, carrier: "jitsi") == nil,
               "a Kontur Talk line is not Jitsi's")
+        check(RoomList.normalizedCarrier("VK_TEAMS") == "myteam", "VK Teams is its own carrier")
+        check(RoomList.parse("olcrtc://myteam?vp8channel@https://calls.myteam.mail.ru/join/abc-def-ghi#\(key)", keyHex: key, carrier: "myteam")?.primary == "https://calls.myteam.mail.ru/join/abc-def-ghi",
+              "a VK Teams line carries the join link as its room")
+        check(RoomList.parse("olcrtc://vkteams?vp8channel@abc-def-ghi#\(key)", keyHex: key, carrier: "myteam")?.primary == "abc-def-ghi",
+              "vkteams is VK Teams, and the bare hash is the room")
+        check(RoomList.parse("olcrtc://myteam?vp8channel@https://calls.myteam.mail.ru/join/abc-def-ghi#\(key)", keyHex: key, carrier: "vkcalls") == nil,
+              "a VK Teams line is not VK Calls's")
 
         // A carrier this file does not know joins no known carrier's group,
         // where Kotlin's picker would have called it WB Stream.

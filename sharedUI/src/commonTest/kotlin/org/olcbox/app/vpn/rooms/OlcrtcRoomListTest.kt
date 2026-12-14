@@ -83,6 +83,11 @@ class OlcrtcRoomListTest {
             OlcrtcRoomList.parse("olcrtc://KTALK?datachannel@acme.ktalk.ru/abcdefghijkl#$key", key, "ktalk")?.primary
         )
         assertNull(OlcrtcRoomList.parse("olcrtc://ktalk?datachannel@acme.ktalk.ru/abcdefghijkl#$key", key, "jitsi"))
+        assertEquals(
+            "https://calls.myteam.mail.ru/join/abc-def-ghi",
+            OlcrtcRoomList.parse("olcrtc://VK_TEAMS?vp8channel@https://calls.myteam.mail.ru/join/abc-def-ghi#$key", key, "myteam")?.primary
+        )
+        assertNull(OlcrtcRoomList.parse("olcrtc://myteam?vp8channel@https://calls.myteam.mail.ru/join/abc-def-ghi#$key", key, "vkcalls"))
     }
 
     @Test fun anUnknownCarrierIsNotWbStream() {
