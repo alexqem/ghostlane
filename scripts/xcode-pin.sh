@@ -18,8 +18,10 @@
 # another Xcode is never restored under the new one.
 # 27.2 (27B52): released 2026-10-29 (Apple, xcodereleases.com); 27.3 is beta. The image default 27.1 is released too.
 # ai-generated (spike, fork only): the xcode-27 runner pool never acquires a runner
-# on this fork (actions/runner#4833); the build runs on the macos-26 arm64 pool,
-# whose default Xcode is 26.6. Upstream keeps 27.2/xcode-27; this pin follows the pool.
+# on this fork (actions/runner#4833); the pools flap independently, so the leg
+# follows whichever arm64 label is alive (macos-latest resolves to the
+# macos-26-arm64 image right now, whose default Xcode is 26.6). Upstream keeps
+# 27.2/xcode-27; this pin follows the pool.
 XCODE_VERSION=26.6
-XCODE_RUNNER=macos-26
+XCODE_RUNNER=macos-latest
 XCODE_MIN_IOS_SDK=27

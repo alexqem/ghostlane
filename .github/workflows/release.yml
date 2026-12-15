@@ -256,9 +256,10 @@ jobs:
           legs=""
           if [ "$mac_arm" = true ]; then
             # ai-generated (spike): the xcode-27 pool never acquires a runner on
-            # this fork (actions/runner#4833, 15-min cancellation); macos-26 is
-            # the arm64 pool that does, and its Xcode is the pin below.
-            legs='{"runner":"macos-26","arch":"arm64"}'
+            # this fork (actions/runner#4833, 15-min cancellation); the pools
+            # flap independently, and macos-latest resolves to the macos-26-arm64
+            # image right now, so the leg follows whichever label is alive.
+            legs='{"runner":"macos-latest","arch":"arm64"}'
           fi
           if [ "$mac_intel" = true ]; then
             if [ -n "$legs" ]; then legs="$legs,"; fi
