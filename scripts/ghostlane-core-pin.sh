@@ -5,7 +5,12 @@
 # build-ghostlane-core-ios.sh. Moving the core is a change of this one line
 # (the UniFFI Swift is generated from the library at each build).
 #
-# Now: ghostlane-project/xray-rust 3c1e17bc (p6/integ): 2443c3ad + the resolver
+# ai-generated (spike): pin moved to the engine fork's VK Teams carrier commit.
+# Now: alexqem/xray-rust e2dd1308 (p6/t/MT-olc-myteam): 3c1e17bc + the VK Teams
+# (Myteam) carrier for the Rust client (crate olc-myteam, wired into olc-client
+# and olc-ffi; ghostlane-engine's room check maps it to vp8channel). iOS closure:
+# pending (no iOS build of this commit yet; the spike ships a macOS arm64 DMG).
+# Before it: ghostlane-project/xray-rust 3c1e17bc (p6/integ): 2443c3ad + the resolver
 # no longer spends an attempt on a silent server while the ring holds one not
 # yet asked (issue 316: with the network's two servers silent a room could not
 # start from cold on a cellular network). iOS closure: changed (olc-net only),
@@ -111,6 +116,7 @@
 # lines 0, 1, 2 (1.0.475: MTS Link refused "can't parse mid 7GO") + a peer's
 # end logged at info + ghostlane-core's `boring` feature (1.0.476: VK Calls'
 # SFU refused str0m's own DTLS hello with handshake_failure) + the VK, MTS and DTLS diagnostics at info (1.0.477: VK's hello unanswered; 1.0.478: no data channel opened, audio only; 1.0.479: none still) + sctp-proto vendored, reading the INIT ACK's Unrecognized Parameter VK's SFU sends (the channels open) + a VK signalling socket silent for 30 s is ended and the call rejoined; the debugging diagnostics back at debug (store build).
-GHOSTLANE_CORE_REPO="${GHOSTLANE_CORE_REPO:-ghostlane-project/xray-rust}"
-GHOSTLANE_CORE_COMMIT=3c1e17bc4ce02035db23ed578fc81af73b8adbfb
+# ai-generated (spike): the fork carries the carrier until the upstream PR merges.
+GHOSTLANE_CORE_REPO="${GHOSTLANE_CORE_REPO:-alexqem/xray-rust}"
+GHOSTLANE_CORE_COMMIT=e2dd13080036a5e1cbc67d97e94cdb40b9ca90f9
 GHOSTLANE_CORE_TOOLCHAIN="${GHOSTLANE_CORE_TOOLCHAIN:-1.96.0}"
